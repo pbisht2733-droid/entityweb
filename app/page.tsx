@@ -42,7 +42,7 @@ useEffect(() => {
     subtitle: subtitle.trim() || "custom survivor",
     perk1: perk1.trim() || "None",
     perk2: perk2.trim() || "None",
-    imageUrl: "/avatar.png",
+    imageUrl: "",
     bio: "Added from the EntityWeb roster.",
   };
 

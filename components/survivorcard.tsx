@@ -22,19 +22,40 @@ import { useState } from "react";
 }) {
   const [isReady, setIsReady] = useState(false);
 
+  const initials = name
+  .trim()
+  .split(/\s+/)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() ?? "")
+  .join("");
+
   return (
     <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl w-full max-w-sm text-center shadow-xl">
       <div className="relative w-24 h-24 mx-auto mb-4">
-        <Image
-          src={imageUrl} // 3. Inject the variable here! (No quotes)
-          alt="Avatar"
-          width={96}
-          height={96}
-          className={`w-full h-full rounded-full object-cover border-2 shadow-md ${
-            isReady ? "border-emerald-500 shadow-emerald-900" : "border-red-600 shadow-red-950"
-          }`}
-        />
-      </div>
+        {imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={name}
+            width={96}
+            height={96}
+            className={`w-full h-full rounded-full object-cover border-2 shadow-md ${
+              isReady
+                ? "border-emerald-500 shadow-emerald-900"
+                : "border-red-600 shadow-red-950"
+            }`}
+          />
+        ) : (
+          <div
+            className={`w-full h-full rounded-full flex items-center justify-center bg-zinc-800 text-zinc-100 text-2xl font-bold border-2 shadow-md ${
+              isReady
+                ? "border-emerald-500 shadow-emerald-900"
+                : "border-red-600 shadow-red-950"
+            }`}
+          >
+            {initials || "?"}
+          </div>
+        )}
+        </div>
       
 
       {/* Notice how we use curly braces {name} to inject the variables! */}
@@ -80,5 +101,3 @@ import { useState } from "react";
     
   );
 }
-
-
